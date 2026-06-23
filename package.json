@@ -7,20 +7,34 @@
     "#evals/*": "./evals/*"
   },
   "scripts": {
-    "build": "eve build",
-    "dev": "eve dev",
-    "start": "eve start",
-    "typecheck": "tsc"
+    "build": "next build",
+    "build:eve": "eve build",
+    "check": "pnpm typecheck && pnpm test && pnpm build:eve && pnpm build",
+    "dev": "next dev",
+    "dev:eve": "eve dev",
+    "info": "eve info",
+    "start": "next start",
+    "test": "tsx --test tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
     "@vercel/connect": "0.2.2",
     "ai": "7.0.0-beta.178",
     "eve": "^0.11.10",
+    "lucide-react": "1.16.0",
+    "next": "^16.2.9",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
     "zod": "4.4.3"
   },
   "devDependencies": {
     "@types/node": "24.x",
-    "typescript": "7.0.1-rc"
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "microsandbox": "^0.5.7",
+    "tsx": "^4.22.4",
+    "typescript": "6.0.3"
   },
   "overrides": {
     "ai": "7.0.0-beta.178"
