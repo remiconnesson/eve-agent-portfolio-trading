@@ -37,11 +37,13 @@ pnpm start
 
 The schedule fires every 30 minutes across a UTC window that covers 09:30 to 16:00 America/New_York in both daylight-saving regimes. `get_market_status` stops early, late, weekend, and holiday runs.
 
+For a fresh demo portfolio, the approval-gated `record_last_session_cycle` tool can record one human-requested cycle against Finnhub's verified prior close. It works only during the following pre-market, only on version 0 with no positions, and refuses to record the same close twice.
+
 ## Verify
 
 ```sh
 pnpm check
-pnpm info --json
+pnpm exec eve info --json
 ```
 
 `pnpm check` runs the typecheck, unit tests, and Eve build. Production requires durable storage. The app refuses to use the local JSON fallback on Vercel.

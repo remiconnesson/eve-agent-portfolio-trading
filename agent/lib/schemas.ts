@@ -138,6 +138,14 @@ export const researchCycleInputSchema = z.object({
   startedAt: isoTimestampSchema,
 });
 
+export const lastSessionCycleInputSchema = z.object({
+  decisions: z.array(decisionInputSchema).min(1).max(50),
+  keyMarketContext: z.string().trim().min(10).max(2_600),
+  notesForFuture: z.array(futureNoteSchema).max(49),
+  portfolioSummary: z.string().trim().min(10).max(2_000),
+  portfolioVersion: z.number().int().nonnegative().safe(),
+});
+
 export const quoteMarkSchema = z.object({
   asOf: isoTimestampSchema,
   priceCents: positiveMoneyCentsSchema,
@@ -211,6 +219,9 @@ export const localPortfolioEnvelopeSchema = z.object({
 export type DecisionInput = z.infer<typeof decisionInputSchema>;
 export type LocalPortfolioEnvelope = z.infer<
   typeof localPortfolioEnvelopeSchema
+>;
+export type LastSessionCycleInput = z.infer<
+  typeof lastSessionCycleInputSchema
 >;
 export type MarketGate = z.infer<typeof marketGateSchema>;
 export type MoneyCents = z.infer<typeof moneyCentsSchema>;
